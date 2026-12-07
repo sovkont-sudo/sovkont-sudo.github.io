@@ -646,7 +646,6 @@
             <input type="hidden" name="_subject" id="formSubject" value="Новая заявка на курс «Транспортный юрист»">
             <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_next" value="https://pravo-perevozok.ru/?sent=register#register">
             <input type="text" name="_honey" style="display:none">
 
             <div class="form-compact__grid">
@@ -694,7 +693,7 @@
                     <label class="form-compact__label">
                         <span class="label-icon">📱</span> Телефон *
                     </label>
-                    <input type="tel" name="phone" id="phone" placeholder="+7 (___) ___-__-__" pattern="[\+]\d\s?[\(]\d{3}[\)]\s?\d{3}[\-]\d{2}[\-]\d{2}" required class="form-compact__input">
+                    <input type="tel" name="phone" id="phone" placeholder="+7 (___) ___-__-__" required class="form-compact__input">
                 </div>
             </div>
 
@@ -745,15 +744,13 @@
             </div>
 
             <p class="form-compact__note">🔒 Ваши данные защищены. Мы не передаём их третьим лицам.</p>
-            <!-- Сообщение об ошибке отправки (внутри формы, чтобы оставаться видимым) -->
-            <div id="formErrorMessage" style="display: none; text-align: center; padding: 24px 20px; background: #fff0f0; border: 1px solid #ffb3b3; border-radius: 12px; margin-top: 20px; color: #c0392b; font-size: 15px; line-height: 1.5;"></div>
+            <!-- Сообщение об успешной отправке -->
+            <div id="successMessage" style="display: none; text-align: center; padding: 40px 20px; background: #f0f9ff; border-radius: 12px; margin-top: 30px;">
+                <div style="font-size: 64px; margin-bottom: 20px;">✅</div>
+                <h3 style="color: #0B1F3A; font-size: 24px; margin-bottom: 15px;">Заявка успешно отправлена!</h3>
+                <p style="color: #555; font-size: 16px; line-height: 1.6;">Спасибо за интерес к курсу. Мы свяжемся с вами в течение 24 часов для уточнения деталей и выставления счёта.</p>
+            </div>
         </form>
-        <!-- Сообщение об успешной отправке (ВНЕ формы, чтобы не скрывалось вместе с ней) -->
-        <div id="successMessage" style="display: none; text-align: center; padding: 40px 20px; background: #f0f9ff; border-radius: 12px; margin-top: 30px;">
-            <div style="font-size: 64px; margin-bottom: 20px;">✅</div>
-            <h3 style="color: #0B1F3A; font-size: 24px; margin-bottom: 15px;">Заявка успешно отправлена!</h3>
-            <p style="color: #555; font-size: 16px; line-height: 1.6;">Спасибо за интерес к курсу. Мы свяжемся с вами в течение 24 часов для уточнения деталей и выставления счёта.</p>
-        </div>
     </div>
 </section>
     <!-- FAQ Section -->
@@ -825,7 +822,6 @@
             <input type="hidden" name="_subject" value="Новый вопрос с сайта CCC">
             <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_next" value="https://pravo-perevozok.ru/?sent=question#contact">
             <input type="text" name="_honey" style="display:none">
 
             <div class="form-compact__field">
@@ -856,8 +852,6 @@
             </div>
 
             <p class="form-compact__note">🔒 Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">политикой конфиденциальности</a></p>
-            <!-- Сообщение об ошибке отправки -->
-            <div id="questionErrorMessage" style="display: none; text-align: center; padding: 20px; background: #fff0f0; border: 1px solid #ffb3b3; border-radius: 12px; margin-top: 20px; color: #c0392b; font-size: 15px; line-height: 1.5;"></div>
         </form>
             <!-- Сообщение об успешной отправке вопроса -->
             <div id="questionSuccessMessage" style="display: none; text-align: center; padding: 40px 20px; background: #f0f9ff; border-radius: 12px; margin-top: 30px;">
