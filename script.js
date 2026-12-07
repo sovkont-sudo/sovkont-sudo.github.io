@@ -76,44 +76,7 @@ document.addEventListener('click', function(event) {
     if (contact && menu && !contact.contains(event.target)) menu.classList.remove('active');
 });
 
-// ===== ПУЛЕНЕПРОБИВАЕМАЯ ОБРАБОТКА ФОРМЫ РЕГИСТРАЦИИ =====
-const registrationForm = document.getElementById('registrationForm');
-if (registrationForm) {
-    registrationForm.addEventListener('submit', function(e) {
-        // Если нажали "Выписать счёт", меняем тему и отправляем стандартно
-        if (document.activeElement.id === 'btnInvoice') {
-            const subjectField = document.getElementById('formSubject');
-            if (subjectField) subjectField.value = '📄 ЗАПРОС СЧЁТА НА ОПЛАТУ — курс «Транспортный юрист»';
-            return; // Браузер сам отправит форму
-        }
-
-        // Пытаемся отправить красиво через fetch
-        e.preventDefault();
-        const formData = new FormData(this);
-        const submitBtn = this.querySelector('button[type="submit"]');
-        const originalText = submitBtn ? submitBtn.innerText : 'Отправить';
-        
-        if (submitBtn) { submitBtn.disabled = true; submitBtn.innerText = 'Отправка...'; }
-
-        fetch(this.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } })
-        .then(response => {
-            if (response.ok) {
-                this.style.display = 'none';
-                const msg = document.getElementById('successMessage');
-                if (msg) { msg.style.display = 'block'; msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-            } else {
-                throw new Error('Ошибка сервера');
-            }
-        })
-        .catch(() => {
-            // ЕСЛИ FETCH ЗАБЛОКИРОВАН (AdBlock, кэш, сеть), ДЕЛАЕМ СТАНДАРТНУЮ ОТПРАВКУ
-            // Это 100% надежный способ, форма просто перезагрузит страницу и отправит данные
-            this.submit();
-        });
-    });
-}
-
-// ===== ПУЛЕНЕПРОБИВАЕМАЯ ОБРАБОТКА ФОРМЫ РЕГИСТРАЦИИ =====
+// ===== БЕЗОПАСНАЯ ОБРАБОТКА ФОРМЫ РЕГИСТРАЦИИ =====
 const registrationForm = document.getElementById('registrationForm');
 if (registrationForm) {
     registrationForm.addEventListener('submit', async function(e) {
@@ -162,7 +125,7 @@ if (registrationForm) {
     });
 }
 
-// ===== ПУЛЕНЕПРОБИВАЕМАЯ ОБРАБОТКА ФОРМЫ "ЗАДАТЬ ВОПРОС" =====
+// ===== БЕЗОПАСНАЯ ОБРАБОТКА ФОРМЫ "ЗАДАТЬ ВОПРОС" =====
 const questionForm = document.getElementById('questionForm');
 if (questionForm) {
     questionForm.addEventListener('submit', async function(e) {
