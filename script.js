@@ -80,28 +80,35 @@ document.addEventListener('click', function(event) {
 const registrationForm = document.getElementById('registrationForm');
 if (registrationForm) {
     registrationForm.addEventListener('submit', function(e) {
-        // Если нажали "Выписать счёт", меняем тему и позволяем стандартную отправку (для 100% надежности)
+        // Если нажали "Выписать счёт", просто меняем тему и даем форме отправиться стандартно (это надежнее всего)
         if (document.activeElement.id === 'btnInvoice') {
             const subjectField = document.getElementById('formSubject');
             if (subjectField) subjectField.value = '📄 ЗАПРОС СЧЁТА НА ОПЛАТУ — курс «Транспортный юрист»';
-            return; // Браузер сам отправит форму
+            return; 
         }
 
-        // Для кнопки "Записаться" используем AJAX, чтобы показать красивое сообщение без перезагрузки
+        // Если нажали "Записаться", отправляем через fetch, чтобы показать красивое сообщение
         e.preventDefault();
         const formData = new FormData(this);
         
-        fetch(this.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } })
+        fetch(this.action, { 
+            method: 'POST', 
+            body: formData, 
+            headers: { 'Accept': 'application/json' } 
+        })
         .then(response => {
             if (response.ok) {
                 this.style.display = 'none';
                 const msg = document.getElementById('successMessage');
-                if (msg) { msg.style.display = 'block'; msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+                if (msg) { 
+                    msg.style.display = 'block'; 
+                    msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); 
+                }
             } else {
                 alert('Ошибка отправки. Попробуйте еще раз или позвоните нам.');
             }
         })
-        .catch(() => alert('Ошибка сети. Попробуйте еще раз или позвоните нам.'));
+        .catch(() => alert('Ошибка сети. Проверьте интернет или позвоните нам.'));
     });
 }
 
@@ -112,16 +119,23 @@ if (questionForm) {
         e.preventDefault();
         const formData = new FormData(this);
         
-        fetch(this.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } })
+        fetch(this.action, { 
+            method: 'POST', 
+            body: formData, 
+            headers: { 'Accept': 'application/json' } 
+        })
         .then(response => {
             if (response.ok) {
                 this.style.display = 'none';
                 const msg = document.getElementById('questionSuccessMessage');
-                if (msg) { msg.style.display = 'block'; msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+                if (msg) { 
+                    msg.style.display = 'block'; 
+                    msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); 
+                }
             } else {
                 alert('Ошибка отправки. Попробуйте еще раз или позвоните нам.');
             }
         })
-        .catch(() => alert('Ошибка сети. Попробуйте еще раз или позвоните нам.'));
+        .catch(() => alert('Ошибка сети. Проверьте интернет или позвоните нам.'));
     });
 }
