@@ -1,3 +1,22 @@
+# Robots.txt для сайта pravo-perevozok.ru
+# Обновлено: 2026-12-07
+
 User-agent: *
 Allow: /
-Sitemap:  https://pravo-perevozok.ru/sitemap.xml
+Allow: *.css
+Allow: *.js
+Allow: *.jpg
+Allow: *.jpeg
+Allow: *.png
+Allow: *.svg
+Allow: *.ico
+
+Disallow: /cgi-bin/
+Disallow: /tmp/
+Disallow: /private/
+
+# Указание карты сайта
+Sitemap: https://pravo-perevozok.ru/sitemap.xml
+
+# Указание главного зеркала (для Яндекса)
+Host: pravo-perevozok.ru
