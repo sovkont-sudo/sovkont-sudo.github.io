@@ -76,66 +76,67 @@ document.addEventListener('click', function(event) {
     if (contact && menu && !contact.contains(event.target)) menu.classList.remove('active');
 });
 
-// ===== ОБРАБОТКА ФОРМЫ РЕГИСТРАЦИИ =====
+// ===== ПУЛЕНЕПРОБИВАЕМАЯ ОБРАБОТКА ФОРМЫ РЕГИСТРАЦИИ =====
 const registrationForm = document.getElementById('registrationForm');
 if (registrationForm) {
     registrationForm.addEventListener('submit', function(e) {
-        // Если нажали "Выписать счёт", просто меняем тему и даем форме отправиться стандартно (это надежнее всего)
+        // Если нажали "Выписать счёт", меняем тему и отправляем стандартно
         if (document.activeElement.id === 'btnInvoice') {
             const subjectField = document.getElementById('formSubject');
             if (subjectField) subjectField.value = '📄 ЗАПРОС СЧЁТА НА ОПЛАТУ — курс «Транспортный юрист»';
-            return; 
+            return; // Браузер сам отправит форму
         }
 
-        // Если нажали "Записаться", отправляем через fetch, чтобы показать красивое сообщение
+        // Пытаемся отправить красиво через fetch
         e.preventDefault();
         const formData = new FormData(this);
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn ? submitBtn.innerText : 'Отправить';
         
-        fetch(this.action, { 
-            method: 'POST', 
-            body: formData, 
-            headers: { 'Accept': 'application/json' } 
-        })
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.innerText = 'Отправка...'; }
+
+        fetch(this.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } })
         .then(response => {
             if (response.ok) {
                 this.style.display = 'none';
                 const msg = document.getElementById('successMessage');
-                if (msg) { 
-                    msg.style.display = 'block'; 
-                    msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); 
-                }
+                if (msg) { msg.style.display = 'block'; msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
             } else {
-                alert('Ошибка отправки. Попробуйте еще раз или позвоните нам.');
+                throw new Error('Ошибка сервера');
             }
         })
-        .catch(() => alert('Ошибка сети. Проверьте интернет или позвоните нам.'));
+        .catch(() => {
+            // ЕСЛИ FETCH ЗАБЛОКИРОВАН (AdBlock, кэш, сеть), ДЕЛАЕМ СТАНДАРТНУЮ ОТПРАВКУ
+            // Это 100% надежный способ, форма просто перезагрузит страницу и отправит данные
+            this.submit();
+        });
     });
 }
 
-// ===== ОБРАБОТКА ФОРМЫ "ЗАДАТЬ ВОПРОС" =====
+// ===== ПУЛЕНЕПРОБИВАЕМАЯ ОБРАБОТКА ФОРМЫ "ЗАДАТЬ ВОПРОС" =====
 const questionForm = document.getElementById('questionForm');
 if (questionForm) {
     questionForm.addEventListener('submit', function(e) {
         e.preventDefault();
         const formData = new FormData(this);
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn ? submitBtn.innerText : 'Отправить';
         
-        fetch(this.action, { 
-            method: 'POST', 
-            body: formData, 
-            headers: { 'Accept': 'application/json' } 
-        })
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.innerText = 'Отправка...'; }
+
+        fetch(this.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } })
         .then(response => {
             if (response.ok) {
                 this.style.display = 'none';
                 const msg = document.getElementById('questionSuccessMessage');
-                if (msg) { 
-                    msg.style.display = 'block'; 
-                    msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); 
-                }
+                if (msg) { msg.style.display = 'block'; msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
             } else {
-                alert('Ошибка отправки. Попробуйте еще раз или позвоните нам.');
+                throw new Error('Ошибка сервера');
             }
         })
-        .catch(() => alert('Ошибка сети. Проверьте интернет или позвоните нам.'));
+        .catch(() => {
+            // Резервный надежный способ отправки
+            this.submit();
+        });
     });
 }
