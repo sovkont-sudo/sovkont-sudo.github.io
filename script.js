@@ -7,10 +7,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             const headerOffset = 80;
             const elementPosition = target.getBoundingClientRect().top;
             const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: 'smooth'
-            });
+            window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
         }
     });
 });
@@ -21,9 +18,7 @@ document.querySelectorAll('.faq__question').forEach(question => {
         const item = question.parentElement;
         const isActive = item.classList.contains('active');
         document.querySelectorAll('.faq__item').forEach(i => i.classList.remove('active'));
-        if (!isActive) {
-            item.classList.add('active');
-        }
+        if (!isActive) item.classList.add('active');
     });
 });
 
@@ -32,12 +27,8 @@ const phoneInput = document.getElementById('phone');
 if (phoneInput) {
     phoneInput.addEventListener('input', function(e) {
         let value = e.target.value.replace(/\D/g, '');
-        if (value.startsWith('8')) {
-            value = '7' + value.slice(1);
-        }
-        if (!value.startsWith('7') && value.length > 0) {
-            value = '7' + value;
-        }
+        if (value.startsWith('8')) value = '7' + value.slice(1);
+        if (!value.startsWith('7') && value.length > 0) value = '7' + value;
         let formatted = '';
         if (value.length > 0) formatted = '+7';
         if (value.length > 1) formatted += ' (' + value.slice(1, 4);
@@ -48,54 +39,16 @@ if (phoneInput) {
     });
 }
 
-// ===== ВЫБОР ТАРИФА ИЗ КАРТОЧЕК =====
+// ===== ВЫБОР ТАРИФА =====
 function selectTariff(tariffValue) {
-    const tariffRadios = document.querySelectorAll('input[name="tariff"]');
-    tariffRadios.forEach(radio => {
-        if (radio.value === tariffValue) {
-            radio.checked = true;
-        }
+    document.querySelectorAll('input[name="tariff"]').forEach(radio => {
+        if (radio.value === tariffValue) radio.checked = true;
     });
-    const registerSection = document.getElementById('register');
-    if (registerSection) {
-        registerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-}
-
-// ===== КНОПКИ В ФОРМЕ РЕГИСТРАЦИИ =====
-const registrationForm = document.getElementById('registrationForm');
-if (registrationForm) {
-    const btnRegister = document.getElementById('btnRegister');
-    if (btnRegister) {
-        btnRegister.addEventListener('click', function() {
-            const subjectField = document.getElementById('formSubject');
-            if (subjectField) {
-                subjectField.value = 'Новая заявка на курс «Транспортный юрист»';
-            }
-        });
-    }
-    
-    const btnInvoice = document.getElementById('btnInvoice');
-    if (btnInvoice) {
-        btnInvoice.addEventListener('click', function() {
-            if (!registrationForm.checkValidity()) {
-                registrationForm.reportValidity();
-                return;
-            }
-            const subjectField = document.getElementById('formSubject');
-            if (subjectField) {
-                subjectField.value = '📄 ЗАПРОС СЧЁТА НА ОПЛАТУ — курс «Транспортный юрист»';
-            }
-            registrationForm.submit();
-        });
-    }
+    const regSection = document.getElementById('register');
+    if (regSection) regSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // ===== АНИМАЦИЯ ПРИ СКРОЛЛЕ =====
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -103,7 +56,8 @@ const observer = new IntersectionObserver((entries) => {
             entry.target.style.transform = 'translateY(0)';
         }
     });
-}, observerOptions);
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
 document.querySelectorAll('.benefits__card, .audience__card, .program__module, .tariff__card').forEach(el => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(20px)';
@@ -111,18 +65,63 @@ document.querySelectorAll('.benefits__card, .audience__card, .program__module, .
     observer.observe(el);
 });
 
-// ===== ПЛАВАЮЩЕЕ МЕНЮ СВЯЗИ =====
+// ===== ПЛАВАЮЩЕЕ МЕНЮ =====
 function toggleFloatingMenu() {
     const menu = document.querySelector('.floating-contact__menu');
-    if (menu) {
-        menu.classList.toggle('active');
-    }
+    if (menu) menu.classList.toggle('active');
 }
-
 document.addEventListener('click', function(event) {
     const contact = document.querySelector('.floating-contact');
     const menu = document.querySelector('.floating-contact__menu');
-    if (contact && menu && !contact.contains(event.target)) {
-        menu.classList.remove('active');
-    }
+    if (contact && menu && !contact.contains(event.target)) menu.classList.remove('active');
 });
+
+// ===== ОБРАБОТКА ФОРМЫ РЕГИСТРАЦИИ =====
+const registrationForm = document.getElementById('registrationForm');
+if (registrationForm) {
+    registrationForm.addEventListener('submit', function(e) {
+        // Если нажали "Выписать счёт", меняем тему и позволяем стандартную отправку (для 100% надежности)
+        if (document.activeElement.id === 'btnInvoice') {
+            const subjectField = document.getElementById('formSubject');
+            if (subjectField) subjectField.value = '📄 ЗАПРОС СЧЁТА НА ОПЛАТУ — курс «Транспортный юрист»';
+            return; // Браузер сам отправит форму
+        }
+
+        // Для кнопки "Записаться" используем AJAX, чтобы показать красивое сообщение без перезагрузки
+        e.preventDefault();
+        const formData = new FormData(this);
+        
+        fetch(this.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } })
+        .then(response => {
+            if (response.ok) {
+                this.style.display = 'none';
+                const msg = document.getElementById('successMessage');
+                if (msg) { msg.style.display = 'block'; msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+            } else {
+                alert('Ошибка отправки. Попробуйте еще раз или позвоните нам.');
+            }
+        })
+        .catch(() => alert('Ошибка сети. Попробуйте еще раз или позвоните нам.'));
+    });
+}
+
+// ===== ОБРАБОТКА ФОРМЫ "ЗАДАТЬ ВОПРОС" =====
+const questionForm = document.getElementById('questionForm');
+if (questionForm) {
+    questionForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        
+        fetch(this.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } })
+        .then(response => {
+            if (response.ok) {
+                this.style.display = 'none';
+                const msg = document.getElementById('questionSuccessMessage');
+                if (msg) { msg.style.display = 'block'; msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+            } else {
+                alert('Ошибка отправки. Попробуйте еще раз или позвоните нам.');
+            }
+        })
+        .catch(() => alert('Ошибка сети. Попробуйте еще раз или позвоните нам.'));
+    });
+}
