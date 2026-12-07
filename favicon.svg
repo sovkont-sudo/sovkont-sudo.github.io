@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Фон -->
+  <circle cx="32" cy="32" r="30" fill="#1a3a52"/>
+  
+  <!-- Колонна весов -->
+  <rect x="30" y="12" width="4" height="40" fill="#FF8A00" rx="1"/>
+  
+  <!-- Перекладина -->
+  <rect x="14" y="14" width="36" height="3" fill="#FF8A00" rx="1"/>
+  
+  <!-- Левая чаша -->
+  <path d="M 10 22 Q 10 30 18 30 Q 26 30 26 22 Z" fill="#FF8A00"/>
+  <line x1="18" y1="17" x2="18" y2="22" stroke="#FF8A00" stroke-width="1.5"/>
+  
+  <!-- Правая чаша -->
+  <path d="M 38 22 Q 38 30 46 30 Q 54 30 54 22 Z" fill="#FF8A00"/>
+  <line x1="46" y1="17" x2="46" y2="22" stroke="#FF8A00" stroke-width="1.5"/>
+  
+  <!-- Основание -->
+  <rect x="24" y="50" width="16" height="4" fill="#FF8A00" rx="1"/>
+</svg>
