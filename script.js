@@ -206,3 +206,65 @@ function selectTariff(tariffValue) {
         registerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 }
+// Обработка формы регистрации
+document.getElementById('registrationForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // Отменяем стандартную отправку формы
+    
+    const form = this;
+    const formData = new FormData(form);
+    
+    // Отправляем данные на formsubmit.co через fetch
+    fetch(form.action, {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => {
+        if (response.ok) {
+            // Скрываем форму
+            form.style.display = 'none';
+            
+            // Показываем сообщение об успехе
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Прокручиваем к сообщению
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+            alert('Произошла ошибка при отправке. Пожалуйста, попробуйте еще раз или свяжитесь с нами по телефону.');
+        }
+    })
+    .catch(error => {
+        console.error('Ошибка:', error);
+        alert('Произошла ошибка при отправке. Пожалуйста, попробуйте еще раз или свяжитесь с нами по телефону.');
+    });
+});
+// Обработка формы "Задать вопрос"
+document.getElementById('questionForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // Отменяем стандартную отправку формы
+    
+    const form = this;
+    const formData = new FormData(form);
+    
+    // Отправляем данные на formsubmit.co через fetch
+    fetch(form.action, {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => {
+        if (response.ok) {
+            // Скрываем форму
+            form.style.display = 'none';
+            
+            // Показываем сообщение об успехе
+            document.getElementById('questionSuccessMessage').style.display = 'block';
+            
+            // Прокручиваем к сообщению
+            document.getElementById('questionSuccessMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+            alert('Произошла ошибка при отправке. Пожалуйста, попробуйте еще раз или свяжитесь с нами по телефону.');
+        }
+    })
+    .catch(error => {
+        console.error('Ошибка:', error);
+        alert('Произошла ошибка при отправке. Пожалуйста, попробуйте еще раз или свяжитесь с нами по телефону.');
+    });
+});
