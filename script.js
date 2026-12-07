@@ -167,26 +167,31 @@ document.addEventListener('click', function(event) {
         menu.classList.remove('active');
     }
 // ===== ОБРАБОТКА ФОРМЫ "ЕСТЬ ВОПРОС" =====
-const questionForm = document.getElementById('questionForm');
-if (questionForm) {
-    questionForm.addEventListener('submit', function(e) {
-        // Разрешаем стандартную отправку формы на FormSubmit
-        // Валидацию делает браузер через атрибуты required
-        if (!questionForm.checkValidity()) {
-            e.preventDefault();
-            questionForm.reportValidity();
-            return;
+// Обработка формы регистрации
+// Обработка формы "Задать вопрос"
+document.getElementById('questionForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const form = this;
+    const formData = new FormData(form);
+    
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', form.action, true);
+    xhr.setRequestHeader('Accept', 'application/json');
+    
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+            if (xhr.status === 200) {
+                form.style.display = 'none';
+                document.getElementById('questionSuccessMessage').style.display = 'block';
+                document.getElementById('questionSuccessMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                alert('Произошла ошибка при отправке. Пожалуйста, попробуйте еще раз или свяжитесь с нами по телефону.');
+            }
         }
-
-        // Меняем текст кнопки на время отправки
-        const submitBtn = questionForm.querySelector('button[type="submit"]');
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Отправка...';
-        }
-        // Форма отправится сама через action
-    });
-}
+    };
+    
+    xhr.send(formData);
 });
 // Функция выбора тарифа
 function selectTariff(tariffValue) {
@@ -213,11 +218,32 @@ document.getElementById('registrationForm').addEventListener('submit', function(
     const form = this;
     const formData = new FormData(form);
     
-    // Отправляем данные на formsubmit.co через fetch
-    fetch(form.action, {
-        method: 'POST',
-        body: formData
-    })
+    // Отправляем данные через XMLHttpRequest (более совместимый способ)
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', form.action, true);
+    xhr.setRequestHeader('Accept', 'application/json');
+    
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+            if (xhr.status === 200) {
+                // Скрываем форму
+                form.style.display = 'none';
+                
+                // Показываем сообщение об успехе
+                document.getElementById('successMessage').style.display = 'block';
+                
+                // Прокручиваем к сообщению
+                document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                alert('Произошла ошибка при отправке. Пожалуйста, попробуйте еще раз или свяжитесь с нами по телефону.');
+            }
+        }
+    };
+    
+    xhr.send(formData);
+});
+
+==============================
     .then(response => {
         if (response.ok) {
             // Скрываем форму
