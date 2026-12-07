@@ -188,3 +188,21 @@ if (questionForm) {
     });
 }
 });
+// Функция выбора тарифа
+function selectTariff(tariffValue) {
+    // Находим все radio-кнопки с именем "tariff"
+    const tariffRadios = document.querySelectorAll('input[name="tariff"]');
+    
+    // Перебираем их и устанавливаем checked для нужного тарифа
+    tariffRadios.forEach(radio => {
+        if (radio.value === tariffValue) {
+            radio.checked = true;
+        }
+    });
+    
+    // Прокручиваем страницу к форме регистрации
+    const registerSection = document.getElementById('register');
+    if (registerSection) {
+        registerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
