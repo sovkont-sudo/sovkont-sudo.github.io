@@ -76,15 +76,14 @@ document.addEventListener('click', function(event) {
     if (contact && menu && !contact.contains(event.target)) menu.classList.remove('active');
 });
 
-// ===== БЕЗОПАСНАЯ ОБРАБОТКА ФОРМЫ РЕГИСТРАЦИИ =====
+// ===== ОТПРАВКА ФОРМЫ РЕГИСТРАЦИИ (БЕЗ this.submit) =====
 const registrationForm = document.getElementById('registrationForm');
 if (registrationForm) {
     registrationForm.addEventListener('submit', async function(e) {
-        // Если нажали "Выписать счёт", меняем тему и отправляем стандартно
         if (document.activeElement.id === 'btnInvoice') {
             const subjectField = document.getElementById('formSubject');
             if (subjectField) subjectField.value = '📄 ЗАПРОС СЧЁТА НА ОПЛАТУ — курс «Транспортный юрист»';
-            return; // Браузер сам отправит форму
+            return; 
         }
 
         e.preventDefault();
@@ -125,7 +124,7 @@ if (registrationForm) {
     });
 }
 
-// ===== БЕЗОПАСНАЯ ОБРАБОТКА ФОРМЫ "ЗАДАТЬ ВОПРОС" =====
+// ===== ОТПРАВКА ФОРМЫ "ЗАДАТЬ ВОПРОС" (БЕЗ this.submit) =====
 const questionForm = document.getElementById('questionForm');
 if (questionForm) {
     questionForm.addEventListener('submit', async function(e) {
