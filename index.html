@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- 1. Главный заголовок для поисковика (до 60 символов) -->
-    <title>Курс «Транспортный юрист»: защита бизнеса и взыскание долгов | TransLex</title>
+    <title>Курс «Транспортный юрист»: защита бизнеса и взыскание долгов </title>
     
     <!-- 2. Описание для сниппета в поиске (до 160 символов) -->
     <meta name="description" content="Практический онлайн-курс для перевозчиков, логистов и собственников транспортных компаний. Научитесь защищать бизнес от убытков, оформлять документы и взыскивать долги.">
@@ -627,13 +627,12 @@
                 <span><strong>Оплата только для юр. лиц, ИП и самозанятых.</strong> Физические лица не принимаются.</span>
             </div>
         </div>
-
-        <form class="form-compact" id="registrationForm" action="https://formsubmit.co/mars265@mail.ru" method="POST" novalidate>
-            <input type="hidden" name="_subject" id="formSubject" value="Новая заявка на курс «Транспортный юрист»">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
-            <input type="text" name="_honey" style="display:none">
-
+<form class="form-compact" id="registrationForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+    <input type="hidden" name="access_key" value="3553ee34-5023-4033-aa3a-f195cbeae5b8">
+    <input type="hidden" name="subject" value="Новая заявка на курс «Транспортный юрист»">
+    <input type="hidden" name="from_name" value="TransLex — Заявка на курс">
+    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+<input type="hidden" name="form_type" value="📋 ЗАЯВКА НА КУРС">
             <div class="form-compact__grid">
                 <div class="form-compact__field">
                     <label class="form-compact__label">
@@ -797,13 +796,18 @@
             <h2 class="contact__title">Есть вопрос?</h2>
             <p class="contact__subtitle">Напишите нам. Это ни к чему вас не обязывает.</p>
         </div>
-
-        <form class="form-compact form-compact--small" id="questionForm" action="https://formsubmit.co/mars265@mail.ru" method="POST" novalidate>
-            <input type="hidden" name="_subject" value="Новый вопрос с сайта TransLex">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
-            <input type="text" name="_honey" style="display:none">
-
+<form class="form-compact form-compact--small" id="questionForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+    <input type="hidden" name="access_key" value="3553ee34-5023-4033-aa3a-f195cbeae5b8">
+    <input type="hidden" name="subject" value="Новый вопрос с сайта TransLex">
+    <input type="hidden" name="from_name" value="TransLex — Форма вопроса">
+    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+<input type="hidden" name="form_type" value="❓ ВОПРОС С САЙТА">
+            <div class="form-compact__field">
+                <label class="form-compact__label">
+                    <span class="label-icon">👤</span> Ваше имя *
+                </label>
+                <input type="text" name="name" placeholder="Как к вам обращаться" required class="form-compact__input">
+            </div>
             <div class="form-compact__field">
                 <label class="form-compact__label">
                     <span class="label-icon">👤</span> Ваше имя *
