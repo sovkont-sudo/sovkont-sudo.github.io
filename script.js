@@ -7,7 +7,11 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             const headerOffset = 80;
             const elementPosition = target.getBoundingClientRect().top;
             const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-            window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+            
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
         }
     });
 });
@@ -17,8 +21,14 @@ document.querySelectorAll('.faq__question').forEach(question => {
     question.addEventListener('click', () => {
         const item = question.parentElement;
         const isActive = item.classList.contains('active');
+        
+        // Закрыть все остальные
         document.querySelectorAll('.faq__item').forEach(i => i.classList.remove('active'));
-        if (!isActive) item.classList.add('active');
+        
+        // Открыть текущий (если был закрыт)
+        if (!isActive) {
+            item.classList.add('active');
+        }
     });
 });
 
@@ -27,28 +37,106 @@ const phoneInput = document.getElementById('phone');
 if (phoneInput) {
     phoneInput.addEventListener('input', function(e) {
         let value = e.target.value.replace(/\D/g, '');
-        if (value.startsWith('8')) value = '7' + value.slice(1);
-        if (!value.startsWith('7') && value.length > 0) value = '7' + value;
+        
+        if (value.startsWith('8')) {
+            value = '7' + value.slice(1);
+        }
+        if (!value.startsWith('7') && value.length > 0) {
+            value = '7' + value;
+        }
+        
         let formatted = '';
         if (value.length > 0) formatted = '+7';
         if (value.length > 1) formatted += ' (' + value.slice(1, 4);
         if (value.length >= 5) formatted += ') ' + value.slice(4, 7);
         if (value.length >= 8) formatted += '-' + value.slice(7, 9);
         if (value.length >= 10) formatted += '-' + value.slice(9, 11);
+        
         e.target.value = formatted;
     });
 }
 
-// ===== ВЫБОР ТАРИФА =====
-function selectTariff(tariffValue) {
-    document.querySelectorAll('input[name="tariff"]').forEach(radio => {
-        if (radio.value === tariffValue) radio.checked = true;
-    });
-    const regSection = document.getElementById('register');
-    if (regSection) regSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+// ===== ВЫБОР ТАРИФА ИЗ КАРТОЧЕК =====
+function selectTariff(tariff) {
+    // Прокрутить к форме
+    document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+    
+    // Выбрать соответствующий радио-кнопку
+    setTimeout(() => {
+        const radio = document.querySelector(`input[name="tariff"][value="${tariff}"]`);
+        if (radio) {
+            radio.checked = true;
+            // Подсветить выбранную радио-кнопку
+            document.querySelectorAll('.form__radio').forEach(r => {
+                r.style.borderColor = '#E5E7EB';
+            });
+            radio.parentElement.style.borderColor = '#FF8A00';
+        }
+    }, 600);
+}
+
+// ===== ОБРАБОТКА ФОРМЫ =====
+// ===== ОБРАБОТКА ФОРМЫ =====
+const form = document.getElementById('registrationForm');
+if (form) {
+
+    // Кнопка "Записаться" — стандартная отправка формы
+    const btnRegister = document.getElementById('btnRegister');
+    if (btnRegister) {
+        btnRegister.addEventListener('click', function(e) {
+            // Сбрасываем тему на стандартную (на случай если ранее меняли)
+            const subjectField = document.getElementById('formSubject');
+            if (subjectField) {
+                subjectField.value = 'Новая заявка на курс «Транспортный юрист»';
+            }
+            // Форма отправится сама через action формы
+        });
+    }
+
+    // Кнопка "Выписать счёт на оплату"
+    const btnInvoice = document.getElementById('btnInvoice');
+    if (btnInvoice) {
+        btnInvoice.addEventListener('click', function() {
+            // Валидация перед отправкой
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            // Меняем тему письма, чтобы вы сразу видели — это запрос счёта
+            const subjectField = document.getElementById('formSubject');
+            if (subjectField) {
+                subjectField.value = '📄 ЗАПРОС СЧЁТА НА ОПЛАТУ — курс «Транспортный юрист»';
+            }
+
+            // Отправляем форму
+            form.submit();
+        });
+    }
+}
+
+// ===== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ =====
+function getTariffPrice(tariff) {
+    const prices = {
+        'standard': 28000,
+        'vip': 33000
+    };
+    return prices[tariff] || 0;
+}
+
+function getTariffName(tariff) {
+    const names = {
+        'standard': 'Стандарт — 28 000 ₽',
+        'vip': 'VIP — 33 000 ₽'
+    };
+    return names[tariff] || 'Не выбран';
 }
 
 // ===== АНИМАЦИЯ ПРИ СКРОЛЛЕ =====
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -56,7 +144,7 @@ const observer = new IntersectionObserver((entries) => {
             entry.target.style.transform = 'translateY(0)';
         }
     });
-}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+}, observerOptions);
 
 document.querySelectorAll('.benefits__card, .audience__card, .program__module, .tariff__card').forEach(el => {
     el.style.opacity = '0';
@@ -65,103 +153,38 @@ document.querySelectorAll('.benefits__card, .audience__card, .program__module, .
     observer.observe(el);
 });
 
-// ===== ПЛАВАЮЩЕЕ МЕНЮ =====
+// Плавающее меню связи
 function toggleFloatingMenu() {
     const menu = document.querySelector('.floating-contact__menu');
-    if (menu) menu.classList.toggle('active');
+    menu.classList.toggle('active');
 }
+
+// Закрытие меню при клике вне него
 document.addEventListener('click', function(event) {
     const contact = document.querySelector('.floating-contact');
     const menu = document.querySelector('.floating-contact__menu');
-    if (contact && menu && !contact.contains(event.target)) menu.classList.remove('active');
-});
-
-// ===== ОТПРАВКА ФОРМЫ РЕГИСТРАЦИИ (БЕЗ this.submit) =====
-const registrationForm = document.getElementById('registrationForm');
-if (registrationForm) {
-    registrationForm.addEventListener('submit', async function(e) {
-        if (document.activeElement.id === 'btnInvoice') {
-            const subjectField = document.getElementById('formSubject');
-            if (subjectField) subjectField.value = '📄 ЗАПРОС СЧЁТА НА ОПЛАТУ — курс «Транспортный юрист»';
-            return; 
-        }
-
-        e.preventDefault();
-        const formData = new FormData(this);
-        const submitBtn = this.querySelector('button[type="submit"]');
-        const originalText = submitBtn ? submitBtn.innerText : 'Отправить';
-        
-        if (submitBtn) { 
-            submitBtn.disabled = true; 
-            submitBtn.innerText = 'Отправка...'; 
-        }
-
-        try {
-            const response = await fetch(this.action, { 
-                method: 'POST', 
-                body: formData, 
-                headers: { 'Accept': 'application/json' } 
-            });
-            
-            if (response.ok) {
-                this.style.display = 'none';
-                const msg = document.getElementById('successMessage');
-                if (msg) { 
-                    msg.style.display = 'block'; 
-                    msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); 
-                }
-            } else {
-                throw new Error('Ошибка сервера');
-            }
-        } catch (error) {
-            console.error('Ошибка отправки формы:', error);
-            alert('Не удалось отправить заявку. Пожалуйста, свяжитесь с нами по телефону или WhatsApp.');
-            if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.innerText = originalText;
-            }
-        }
-    });
-}
-
-// ===== ОТПРАВКА ФОРМЫ "ЗАДАТЬ ВОПРОС" (БЕЗ this.submit) =====
+    if (contact && menu && !contact.contains(event.target)) {
+        menu.classList.remove('active');
+    }
+// ===== ОБРАБОТКА ФОРМЫ "ЕСТЬ ВОПРОС" =====
 const questionForm = document.getElementById('questionForm');
 if (questionForm) {
-    questionForm.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const formData = new FormData(this);
-        const submitBtn = this.querySelector('button[type="submit"]');
-        const originalText = submitBtn ? submitBtn.innerText : 'Отправить';
-        
-        if (submitBtn) { 
-            submitBtn.disabled = true; 
-            submitBtn.innerText = 'Отправка...'; 
+    questionForm.addEventListener('submit', function(e) {
+        // Разрешаем стандартную отправку формы на FormSubmit
+        // Валидацию делает браузер через атрибуты required
+        if (!questionForm.checkValidity()) {
+            e.preventDefault();
+            questionForm.reportValidity();
+            return;
         }
 
-        try {
-            const response = await fetch(this.action, { 
-                method: 'POST', 
-                body: formData, 
-                headers: { 'Accept': 'application/json' } 
-            });
-            
-            if (response.ok) {
-                this.style.display = 'none';
-                const msg = document.getElementById('questionSuccessMessage');
-                if (msg) { 
-                    msg.style.display = 'block'; 
-                    msg.scrollIntoView({ behavior: 'smooth', block: 'center' }); 
-                }
-            } else {
-                throw new Error('Ошибка сервера');
-            }
-        } catch (error) {
-            console.error('Ошибка отправки формы:', error);
-            alert('Не удалось отправить вопрос. Пожалуйста, напишите нам в WhatsApp или Telegram.');
-            if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.innerText = originalText;
-            }
+        // Меняем текст кнопки на время отправки
+        const submitBtn = questionForm.querySelector('button[type="submit"]');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Отправка...';
         }
+        // Форма отправится сама через action
     });
 }
+});
