@@ -92,16 +92,13 @@ body { font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sa
     align-items: center;
     justify-content: center;
     padding: 20px;
-    /* Временный серый фон, чтобы мы видели блок, даже если картинка пропала */
-    background-color: #E5E7EB; 
-    border-radius: var(--radius);
-    min-height: 300px; /* Гарантируем, что блок не схлопнется в ноль */
 }
 
 .hero__image {
     border-radius: var(--radius);
     box-shadow: var(--shadow-md);
     max-width: 100%;
+    height: auto;
 }
 /* ===== PROBLEM CARDS ===== */
 .problem-cards__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin: 40px 0; }
