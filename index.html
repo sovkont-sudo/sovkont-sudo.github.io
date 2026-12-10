@@ -96,6 +96,9 @@ body { font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sa
    .hero__image {
        border-radius: var(--radius);
        box-shadow: var(--shadow-md);
+       max-width: 450px;
+       margin: 0 auto;
+       display: block;
    }
 /* ===== PROBLEM CARDS ===== */
 .problem-cards__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin: 40px 0; }
@@ -325,7 +328,11 @@ select.form-compact__input { cursor: pointer; appearance: none; background-image
     .hero__subtitle { font-size: 18px; }
     .hero__buttons { flex-direction: column; }
     .hero__features { flex-direction: column; gap: 16px; }
-    .hero__right { height: 300px; }
+   .hero__right {
+       padding: 10px;
+       min-height: auto;
+   }
+     .hero { min-height: auto; }
     .section__title { font-size: 26px; }
     .section__subtitle { font-size: 16px; }
     .problem-cards__grid { grid-template-columns: 1fr; }
@@ -414,7 +421,7 @@ amp-accordion section[expanded] .faq__icon { transform: rotate(45deg); }
                 </div>
             </div>
             <div class="hero__right">
-            <amp-img src="truck.jpg" alt="Фура на трассе" class="hero__image" width="640" height="357" layout="intrinsic"></amp-img>
+            <amp-img src="truck.jpg" alt="Фура на трассе" class="hero__image" width="453" height="306" layout="intrinsic"></amp-img>
             </div>
         </div>
     </section>
