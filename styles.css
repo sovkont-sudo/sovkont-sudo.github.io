@@ -298,19 +298,15 @@ body {
 }
 
 .hero__right {
-    position: relative;
-    overflow: hidden;
-    height: 100vh;
-    min-height: 600px;
+    position: relative !important;
+    overflow: hidden !important;
+    height: 100vh !important;
+    min-height: 600px !important;
 }
-
 .hero__image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+    object-fit: cover !important;
+    object-position: center !important;
 }
-
 /* ===== PROBLEM CARDS ===== */
 .problem-cards__grid {
     display: grid;
